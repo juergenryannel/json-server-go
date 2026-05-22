@@ -1,0 +1,45 @@
+# Schema for `gendb`. Generate a db.json:
+#   go run ./cmd/gendb -schema schema.example.yaml -o db.json -seed 42
+
+seed: 42
+
+# Optional: force evaluation order (refs lazily generate targets either way,
+# but listing in dependency order keeps the trace easier to read on errors).
+order: [users, posts, comments]
+
+resources:
+  users:
+    count: 8
+    fields:
+      # No `id` listed → gendb auto-numbers from 1.
+      name: "{{name}}"
+      email: "{{email}}"
+      username: "{{username}}"
+      role: "{{oneof:admin,user,guest}}"
+      age: "{{int:18,80}}"
+      verified: "{{bool}}"
+
+  posts:
+    count: 20
+    fields:
+      slug: "post-{{seq}}"            # mixed → string "post-1", "post-2", ...
+      title: "{{sentence}}"
+      body: "{{paragraph}}"
+      authorId: "{{ref:users.id}}"    # picks a random user id
+      tag: "{{oneof:tech,life,news,announcement}}"
+      published: "{{bool}}"
+      views: "{{int:0,10000}}"
+
+  comments:
+    count: 30
+    fields:
+      postId: "{{ref:posts.id}}"
+      authorId: "{{ref:users.id}}"
+      body: "{{sentence}}"
+
+singletons:
+  profile:
+    name: "json-server-go demo"
+    version: "0.1.0"
+    contact: "{{email}}"
+    uuid: "{{uuid}}"

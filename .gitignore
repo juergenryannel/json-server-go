@@ -1,0 +1,12 @@
+/bin/
+/dist/
+*.exe
+*.log
+*.log.*
+/logs/
+/data/
+config.yaml
+db.json
+.idea/
+.vscode/
+.DS_Store

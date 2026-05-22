@@ -1,0 +1,63 @@
+server:
+  host: 0.0.0.0
+  port: 3000
+  read_timeout: 10s
+  write_timeout: 30s
+  idle_timeout: 120s
+  shutdown_timeout: 10s
+
+log:
+  level: info        # debug | info | warn | error
+  format: json       # json | text
+  file: logs/server.log
+  max_size_mb: 50
+  max_backups: 5
+  max_age_days: 14
+  compress: true
+  console: true
+
+store:
+  file: db.json
+  persist_mode: debounced   # immediate | debounced | off
+  debounce_window: 500ms
+  id_strategy: int          # int | uuid
+
+auth:
+  enabled: false            # flip to true to require JWT on protected routes
+  jwt_secret: ""            # REQUIRED when enabled — set via JSG_JWT_SECRET in prod
+  jwt_issuer: json-server-go
+  token_ttl: 24h
+  protect_writes: true      # POST/PUT/PATCH/DELETE on collections require JWT
+  protect_reads: false      # GET on collections require JWT
+  protect_admin: true       # /_admin/* requires JWT
+  users:
+    # bcrypt hash of "password" (cost 10) — DO NOT use in production
+    - username: admin
+      password_hash: "$2a$10$HHUMWqXwYg/yl10bOEIQje3AmfsChIqHowB0dU4LkfU29Q7CH/rZe"
+      roles: [admin]
+    - username: alice
+      password_hash: "$2a$10$HHUMWqXwYg/yl10bOEIQje3AmfsChIqHowB0dU4LkfU29Q7CH/rZe"
+      roles: [user]
+
+cors:
+  enabled: true
+  allowed_origins: ["*"]
+  allowed_methods: [GET, POST, PUT, PATCH, DELETE, OPTIONS]
+  allowed_headers:
+    - Authorization
+    - Content-Type
+    - X-Request-Id
+    - X-Mock-Delay
+    - X-Mock-Status
+    - X-Mock-Fail
+    - X-Mock-Bandwidth
+
+# netfx: optional network-effect simulation on REST routes (delay, failure
+# injection, bandwidth throttling). Not applied to /healthz, /_admin/*, /auth/*.
+netfx:
+  enabled: false
+  delay: ""              # "100ms" or "10ms:500ms" for random range
+  fail_rate: 0.0         # 0.0..1.0 — probability of forced failure
+  fail_status: 500       # status to return on injected failures
+  bandwidth_kbps: 0      # 0 = unlimited; throttles response body throughput
+  allow_headers: true    # honor X-Mock-Delay/Status/Fail/Bandwidth request headers

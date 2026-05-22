@@ -1,0 +1,20 @@
+{
+  "users": [
+    { "id": 1, "name": "Ada Lovelace", "email": "ada@example.com", "role": "admin" },
+    { "id": 2, "name": "Alan Turing", "email": "alan@example.com", "role": "user" },
+    { "id": 3, "name": "Grace Hopper", "email": "grace@example.com", "role": "user" }
+  ],
+  "posts": [
+    { "id": 1, "title": "Hello world", "body": "First post", "authorId": 1, "published": true },
+    { "id": 2, "title": "Notes on Go", "body": "slog is nice", "authorId": 2, "published": true },
+    { "id": 3, "title": "Draft", "body": "wip", "authorId": 2, "published": false }
+  ],
+  "comments": [
+    { "id": 1, "postId": 1, "body": "Nice post!", "authorId": 2 },
+    { "id": 2, "postId": 2, "body": "Agreed", "authorId": 3 }
+  ],
+  "profile": {
+    "name": "json-server-go demo",
+    "version": "0.1.0"
+  }
+}
